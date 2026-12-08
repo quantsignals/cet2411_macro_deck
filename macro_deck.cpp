@@ -19,22 +19,22 @@ int main() {
     // CUSTOMIZE YOUR MACROS HERE (one string per button).
     const std::string macros[4] = {
         // WHITE: Live Subway Arrivals at Jay St-MetroTech (A/C/F/R)
-        "{BROWSER}{MOD+T}{WAIT:400}https://www.subwaynow.app/stations/A41{ENTER}",
+        "{BROWSER}{MOD+T}{WAIT:1000}https://www.subwaynow.app/stations/A41{ENTER}",
 
-        // RED: Open YouTube & Auto-Play Lo-Fi Study Beats
-        "{BROWSER}{MOD+T}{WAIT:400}https://www.youtube.com/results?search_query=lofi+hip+hop+radio{ENTER}{WAIT:2000}{TAB}{TAB}{TAB}{ENTER}",
+        // RED: Open Lofi Girl's 1 A.M. Study Session on YouTube.
+        "{BROWSER}{MOD+T}{WAIT:1000}https://www.youtube.com/watch?v=lTRiuFIWV54{ENTER}",
 
         // YELLOW: Explain Highlighted Text (copies selection & searches "explain <text>")
-        "{MOD+C}{WAIT:200}{BROWSER}{MOD+T}{WAIT:400}google.com/ai?q=explain {MOD+V}{ENTER}",
+        "{MOD+C}{WAIT:200}{BROWSER}{MOD+T}{WAIT:1000}google.com/ai?q=explain {MOD+V}{ENTER}",
 
         // BLUE: Yelp Food Open Now near City Tech 
-        "{BROWSER}{MOD+T}{WAIT:400}https://www.yelp.com/search?find_desc=&find_loc=New+York+City+College+of+Technology{ENTER}"
+        "{BROWSER}{MOD+T}{WAIT:1000}https://www.yelp.com/search?find_desc=&find_loc=New+York+City+College+of+Technology{ENTER}"
     };
 
     // The labels follow the same button order as the macros.
     const char* const macroNames[buttonCount] = {
         "White: Jay St-MetroTech subway arrivals",
-        "Red: YouTube lo-fi search",
+        "Red: Lofi Girl on YouTube",
         "Yellow: Explain selected text",
         "Blue: Yelp near City Tech"
     };
