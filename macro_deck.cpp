@@ -13,21 +13,21 @@ int main() {
         BUTTON(19)  // Blue
     };
     KEYBOARD keyboard;
-    const bool macOS = false; // true on macOS
+    const bool macOS = true; // true on macOS
 
     // CUSTOMIZE YOUR MACROS HERE (one string per button).
     const std::string macros[4] = {
         // WHITE: Live Subway Arrivals at Jay St-MetroTech (A/C/F/R)
-        "{MOD+T}{WAIT:400}https://subwaynow.app{ENTER}",
+        "{MOD+T}{WAIT:400}https://www.subwaynow.app/stations/A41{ENTER}",
 
         // RED: Open YouTube & Auto-Play Lo-Fi Study Beats
-        "{MOD+T}{WAIT:400}https://youtube.com{ENTER}{WAIT:2500}/lofi hip hop radio{ENTER}{WAIT:2000}{TAB}{TAB}{TAB}{ENTER}",
+        "{MOD+T}{WAIT:400}https://www.youtube.com/results?search_query=lofi+hip+hop+radio{ENTER}{WAIT:2000}{TAB}{TAB}{TAB}{ENTER}",
 
         // YELLOW: Explain Highlighted Text (copies selection & searches "explain <text>")
-        "{MOD+C}{WAIT:200}{MOD+T}{WAIT:400}explain {MOD+V}{ENTER}",
+        "{MOD+C}{WAIT:200}{MOD+T}{WAIT:400}google.com/ai?q=explain {MOD+V}{ENTER}",
 
-        // BLUE: Yelp Food Open Now near City Tech (11201)
-        "{MOD+T}{WAIT:400}https://yelp.com{ENTER}"
+        // BLUE: Yelp Food Open Now near City Tech 
+        "{MOD+T}{WAIT:400}https://www.yelp.com/search?find_desc=&find_loc=New+York+City+College+of+Technology{ENTER}"
     };
 
 
