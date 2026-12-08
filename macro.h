@@ -204,6 +204,35 @@ inline bool parseMacro(const std::string& text, bool macOS, std::vector<Action>&
                 letter = std::toupper(static_cast<unsigned char>(letter));
             }
 
+            if (command == "BROWSER") {
+                // Open Safari through Spotlight or Edge through the Run dialog.
+                // These fixed sequences contain only basic macro commands.
+                std::string launchSequence;
+                if (macOS) {
+                    launchSequence = "{CMD+SPACE}{WAIT:400}Safari{WAIT:400}{ENTER}{WAIT:1800}";
+                } else {
+                    launchSequence = "{WIN+R}{WAIT:500}{CTRL+A}microsoft-edge:about:blank{ENTER}{WAIT:1800}";
+                }
+
+                std::vector<Action> launchActions;
+                if (!parseMacro(launchSequence, macOS, launchActions)) {
+                    return false;
+                }
+                if (launchActions.size() > MAX_ACTIONS - actions.size()) {
+                    return false;
+                }
+                for (const Action& launchAction : launchActions) {
+                    totalWaitMs += launchAction.wait;
+                }
+                if (totalWaitMs > MAX_TOTAL_WAIT_MS) {
+                    return false;
+                }
+                for (const Action& launchAction : launchActions) {
+                    actions.push_back(launchAction);
+                }
+                continue;
+            }
+
             if (command.compare(0, 5, "WAIT:") == 0) {
                 if (!parseWait(command.substr(5), action)) {
                     return false;

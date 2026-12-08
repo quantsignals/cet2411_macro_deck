@@ -3,7 +3,7 @@
 #include "pico/unique_id.h"
 #include "tusb.h"
 
-// USB uses these descriptors to identify the Pico and its keyboard interface.
+// The Pico exposes a keyboard and a serial port on the same USB cable.
 // The vendor and product IDs are for development use.
 enum {
     STRING_LANGUAGE = 0,
@@ -16,9 +16,9 @@ static const tusb_desc_device_t device = {
     .bLength = sizeof(tusb_desc_device_t),
     .bDescriptorType = TUSB_DESC_DEVICE,
     .bcdUSB = 0x0200,
-    .bDeviceClass = 0,
-    .bDeviceSubClass = 0,
-    .bDeviceProtocol = 0,
+    .bDeviceClass = TUSB_CLASS_MISC,
+    .bDeviceSubClass = MISC_SUBCLASS_COMMON,
+    .bDeviceProtocol = MISC_PROTOCOL_IAD,
     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
     .idVendor = 0xCAFE,
     .idProduct = 0x4010,
@@ -40,12 +40,21 @@ uint8_t const* tud_hid_descriptor_report_cb(uint8_t instance) {
     return keyboard_report;
 }
 
-#define CONFIG_LEN (TUD_CONFIG_DESC_LEN + TUD_HID_DESC_LEN)
+enum {
+    INTERFACE_KEYBOARD = 0,
+    INTERFACE_SERIAL_CONTROL,
+    INTERFACE_SERIAL_DATA,
+    INTERFACE_COUNT
+};
+
+#define CONFIG_LEN (TUD_CONFIG_DESC_LEN + TUD_HID_DESC_LEN + TUD_CDC_DESC_LEN)
 
 static uint8_t const configuration[] = {
-    TUD_CONFIG_DESCRIPTOR(1, 1, 0, CONFIG_LEN, 0, 100),
-    TUD_HID_DESCRIPTOR(0, 0, HID_ITF_PROTOCOL_KEYBOARD,
-                       sizeof(keyboard_report), 0x81, 16, 5)
+    TUD_CONFIG_DESCRIPTOR(1, INTERFACE_COUNT, 0, CONFIG_LEN, 0, 100),
+    TUD_HID_DESCRIPTOR(INTERFACE_KEYBOARD, 0, HID_ITF_PROTOCOL_KEYBOARD,
+                       sizeof(keyboard_report), 0x81, 16, 5),
+    // Serial uses two interfaces and three endpoints: notification, OUT, IN.
+    TUD_CDC_DESCRIPTOR(INTERFACE_SERIAL_CONTROL, 0, 0x82, 8, 0x03, 0x83, 64)
 };
 
 uint8_t const* tud_descriptor_configuration_cb(uint8_t index) {
